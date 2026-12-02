@@ -43,7 +43,23 @@ function ciz(liste) {
   if (liste.length === 0) durum("bos", "Gösterilecek ilan yok.");
   else durum("veri", `${liste.length} ilan`);
 }
+// Seçilen alan ve arama kelimesine göre ilanları süzer.
+function filtrele() {
+  const secilenAlan = $("#alan").value;
+  const aramaMetni = $("#arama").value.toLocaleLowerCase("tr");
 
+  const sonuc = ilanlar.filter(function(ilan) {
+    const alanUygun =
+      secilenAlan === "" || ilan.alan === secilenAlan;
+
+    const metin = (ilan.pozisyon + " " + ilan.firma).toLocaleLowerCase("tr");
+    const aramaUygun = metin.includes(aramaMetni);
+
+    return alanUygun && aramaUygun;
+  });
+
+  ciz(sonuc);
+}
 async function baslat() {
   durum("yukleniyor", "İlanlar yükleniyor…");
   try {
@@ -61,5 +77,6 @@ async function baslat() {
     durum("hata", "İlanlar yüklenemedi: " + hata.message);
   }
 }
-
+$("#alan").addEventListener("change", filtrele);
+$("#arama").addEventListener("input", filtrele);
 baslat();
