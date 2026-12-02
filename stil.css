@@ -1,0 +1,27 @@
+:root {
+    --ton: 22;
+    --ana: hsl(var(--ton) 60% 35%);
+}
+h1, h2 {
+    color: var(--ana);
+}
+
+a {
+    color: var(--ana);
+}
+
+button {
+    background-color: var(--ana);
+    color: white;
+}
+#ilanlar {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+@media (min-width: 1200px) {
+    #ilanlar {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
