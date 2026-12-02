@@ -1,27 +1,157 @@
+
 :root {
     --ton: 22;
     --ana: hsl(var(--ton) 60% 35%);
 }
-h1, h2 {
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f7f4f1;
+    color: #333;
+}
+
+/* Üst başlık ve menü */
+header {
+    background-color: var(--ana);
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+header h1 {
+    color: white;
+    margin: 0 0 20px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Ana içerik */
+main {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+h2 {
     color: var(--ana);
+    margin-bottom: 25px;
+}
+
+/* İlan alanı ve filtreler */
+#ilanlar-bolumu {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+#ilanlar-bolumu label {
+    margin-right: 8px;
+}
+
+#alan,
+#arama {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin: 5px 12px 15px 0;
+}
+
+/* İlan kartları */
+#ilanlar {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 0;
+    list-style: none;
+}
+
+#ilanlar .kart {
+    background-color: #fff;
+    border: 1px solid #e5ded8;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
+}
+
+#ilanlar .kart h3 {
+    color: var(--ana);
+    margin-top: 0;
+}
+
+/* Düğmeler */
+button {
+    background-color: var(--ana);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+/* Başvuru formu */
+#basvuru-bolumu {
+    margin-top: 30px;
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+#basvuru label {
+    display: block;
+    margin-top: 15px;
+}
+
+#basvuru input,
+#basvuru select {
+    width: 100%;
+    max-width: 450px;
+    padding: 10px;
+    margin-top: 6px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+#basvuru input[type="checkbox"] {
+    width: auto;
+}
+
+#basvuru button {
+    margin-top: 20px;
 }
 
 a {
     color: var(--ana);
 }
 
-button {
-    background-color: var(--ana);
-    color: white;
-}
-#ilanlar {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 20px;
-}
-
-@media (min-width: 1200px) {
+/* Tablet */
+@media (min-width: 768px) {
     #ilanlar {
         grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Geniş ekran */
+@media (min-width: 1200px) {
+    #ilanlar {
+        grid-template-columns: repeat(3, 1fr);
     }
 }
